@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Crop Advisory System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="bi bi-tree-fill"></i>
+                <span data-en="Smart Crop Advisory" data-hi="स्मार्ट फसल सलाहकार" data-gu="સ્માર્ટ પાક સલાહકાર">Smart Crop Advisory</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home" data-en="Home" data-hi="होम" data-gu="મુખ્ય">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#register" data-en="Register" data-hi="रजिस्टर" data-gu="નોંધણી">Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#login" data-en="Login" data-hi="लॉगिन" data-gu="લૉગિન">Login</a>
+                    </li>
+                    <li class="nav-item" id="dashboard-nav" style="display: none;">
+                        <a class="nav-link" href="#dashboard" data-en="Dashboard" data-hi="डैशबोर्ड" data-gu="ડૅશબોર્ડ">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about" data-en="About" data-hi="हमारे बारे में" data-gu="અમારા વિશે">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact" data-en="Contact" data-hi="संपर्क" data-gu="સંપર્ક">Contact</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center">
+                    <!-- Language Selector -->
+                    <select class="form-select form-select-sm me-3" id="languageSelector" style="width: auto;">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="gu">ગુજરાતી</option>
+                        <option value="pa">ਪੰਜਾਬੀ</option>
+                        <option value="mr">मराठी</option>
+                    </select>
+                    
+                    <span id="userWelcome" class="text-white me-3" style="display: none;">
+                        <span data-en="Welcome" data-hi="स्वागत है" data-gu="સ્વાગત છે">Welcome</span>, <span id="userName"></span>
+                    </span>
+                    
+                    <button id="logoutBtn" class="btn btn-outline-light btn-sm" style="display: none;" data-en="Logout" data-hi="लॉगआउट" data-gu="લૉગઆઉટ">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="container">
+                    <div class="row justify-content-center text-center text-white">
+                        <div class="col-lg-8">
+                            <h1 class="display-4 fw-bold mb-4" data-en="Smart Crop Advisory System" data-hi="स्मार्ट फसल सलाहकार प्रणाली" data-gu="સ્માર્ટ પાક સલાહકાર સિસ્ટમ">Smart Crop Advisory System</h1>
+                            <p class="lead mb-4" data-en="Empowering small and marginal farmers with AI-powered agricultural guidance" data-hi="छोटे और सीमांत किसानों को AI-संचालित कृषि मार्गदर्शन प्रदान करना" data-gu="નાના અને સીમાંત ખેડૂતોને AI-સંચાલિત કૃષિ માર્ગદર્શન સાથે સશક્ત બનાવવું">Empowering small and marginal farmers with AI-powered agricultural guidance</p>
+                            <div class="d-flex gap-3 justify-content-center">
+                                <a href="#register" class="btn btn-primary btn-lg" data-en="Get Started" data-hi="शुरू करें" data-gu="શરૂ કરો">Get Started</a>
+                                <a href="#about" class="btn btn-outline-light btn-lg" data-en="Learn More" data-hi="और जानें" data-gu="વધુ જાણો">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row text-center mb-5">
+                    <div class="col-lg-8 mx-auto">
+                        <h2 data-en="Key Benefits" data-hi="मुख्य लाभ" data-gu="મુખ્ય ફાયદાઓ">Key Benefits</h2>
+                        <p class="text-muted" data-en="Advanced technology for better farming decisions" data-hi="बेहतर खेती के फैसलों के लिए उन्नत तकनीक" data-gu="બહેતર ખેતી નિર્ણયો માટે અદ્યતન તકનીક">Advanced technology for better farming decisions</p>
+                    </div>
+                </div>
+                
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <div class="feature-icon mb-3">
+                                    <i class="bi bi-droplet-fill text-primary fs-1"></i>
+                                </div>
+                                <h5 data-en="Smart Irrigation" data-hi="स्मार्ट सिंचाई" data-gu="સ્માર્ટ સિંચાઈ">Smart Irrigation</h5>
+                                <p class="text-muted" data-en="Get precise irrigation recommendations based on soil moisture and weather data" data-hi="मिट्टी की नमी और मौसम डेटा के आधार पर सटीक सिंचाई की सिफारिशें प्राप्त करें" data-gu="માટીની ભેજ અને હવામાન ડેટાના આધારે ચોક્કસ સિંચાઈ ભલામણો મેળવો">Get precise irrigation recommendations based on soil moisture and weather data</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <div class="feature-icon mb-3">
+                                    <i class="bi bi-bug-fill text-success fs-1"></i>
+                                </div>
+                                <h5 data-en="Pest Control" data-hi="कीट नियंत्रण" data-gu="જીવડાં નિયંત્રણ">Pest Control</h5>
+                                <p class="text-muted" data-en="Early detection and prevention of crop diseases and pest infestations" data-hi="फसल रोगों और कीट संक्रमण की शीघ्र पहचान और रोकथाम" data-gu="પાક રોગો અને જીવડાં ચેપની વહેલી ઓળખ અને નિવારણ">Early detection and prevention of crop diseases and pest infestations</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <div class="feature-icon mb-3">
+                                    <i class="bi bi-graph-up text-warning fs-1"></i>
+                                </div>
+                                <h5 data-en="Yield Optimization" data-hi="उपज अनुकूलन" data-gu="ઉત્પાદન ઑપ્ટિમાઇઝેશન">Yield Optimization</h5>
+                                <p class="text-muted" data-en="Maximize crop yield with data-driven farming practices and expert guidance" data-hi="डेटा-संचालित खेती प्रथाओं और विशेषज्ञ मार्गदर्शन के साथ फसल उपज को अधिकतम करें" data-gu="ડેટા-સંચાલિત ખેતી પદ્ધતિઓ અને નિષ્ણાત માર્ગદર્શન સાથે પાક ઉત્પાદન વધારો">Maximize crop yield with data-driven farming practices and expert guidance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Registration Page -->
+    <div id="register" class="page" style="display: none;">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <h2 class="text-center mb-4" data-en="Farmer Registration" data-hi="किसान पंजीकरण" data-gu="ખેડૂત નોંધણી">Farmer Registration</h2>
+                            
+                            <!-- Progress Indicator -->
+                            <div class="progress mb-4">
+                                <div id="registrationProgress" class="progress-bar" role="progressbar" style="width: 33%"></div>
+                            </div>
+                            
+                            <form id="registrationForm">
+                                <!-- Step 1: Personal Information -->
+                                <div id="step1" class="registration-step">
+                                    <h4 data-en="Personal Information" data-hi="व्यक्तिगत जानकारी" data-gu="વ્યક્તિગત માહિતી">Personal Information</h4>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label" data-en="Full Name" data-hi="पूरा नाम" data-gu="પૂરું નામ">Full Name</label>
+                                            <input type="text" class="form-control" id="fullName" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label" data-en="Phone Number" data-hi="फोन नंबर" data-gu="ફોન નંબર">Phone Number</label>
+                                            <input type="tel" class="form-control" id="phone" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label" data-en="Email" data-hi="ईमेल" data-gu="ઇમેઇલ">Email</label>
+                                            <input type="email" class="form-control" id="email" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label" data-en="State" data-hi="राज्य" data-gu="રાજ્ય">State</label>
+                                            <select class="form-select" id="state" required>
+                                                <option value="">Select State</option>
+                                                <option value="haryana">Haryana</option>
+                                                <option value="gujarat">Gujarat</option>
+                                                <option value="punjab">Punjab</option>
+                                                <option value="maharashtra">Maharashtra</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12 mb-3">
+                                            <label class="form-label" data-en="Address" data-hi="पता" data-gu="સરનામું">Address</label>
+                                            <textarea class="form-control" id="address" rows="3" required></textarea>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn btn-primary float-end" onclick="nextStep()" data-en="Next" data-hi="अगला" data-gu="આગળ">Next</button>
+                                </div>
+                                
+                                <!-- Step 2: Farm Details -->
+                                <div id="step2" class="registration-step" style="display: none;">
+                                    <h4 data-en="Farm Details" data-hi="खेत की जानकारी" data-gu="ખેતરની વિગતો">Farm Details</h4>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label" data-en="Farm Size (acres)" data-hi="खेत का आकार (एकड़)" data-gu="ખેતરનું કદ (એકર)">Farm Size (acres)</label>
+                                            <input type="number" class="form-control" id="farmSize" step="0.1" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label" data-en="Soil Type" data-hi="मिट्टी का प्रकार" data-gu="માટીનો પ્રકાર">Soil Type</label>
+                                            <select class="form-select" id="soilType" required>
+                                                <option value="">Select Soil Type</option>
+                                                <option value="loamy">Loamy</option>
+                                                <option value="clay">Clay</option>
+                                                <option value="sandy">Sandy</option>
+                                                <option value="black-cotton">Black Cotton</option>
+                                                <option value="red">Red</option>
+                                                <option value="alluvial">Alluvial</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12 mb-3">
+                                            <label class="form-label" data-en="Current Crops (select multiple)" data-hi="वर्तमान फसलें (एकाधिक चुनें)" data-gu="વર્તમાન પાકો (એકથી વધુ પસંદ કરો)">Current Crops (select multiple)</label>
+                                            <select class="form-select" id="crops" multiple required>
+                                                <option value="wheat">Wheat</option>
+                                                <option value="rice">Rice</option>
+                                                <option value="cotton">Cotton</option>
+                                                <option value="sugarcane">Sugarcane</option>
+                                                <option value="soybean">Soybean</option>
+                                                <option value="groundnut">Groundnut</option>
+                                                <option value="maize">Maize</option>
+                                                <option value="vegetables">Vegetables</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <button type="button" class="btn btn-secondary" onclick="prevStep()" data-en="Previous" data-hi="पिछला" data-gu="પહેલાં">Previous</button>
+                                        <button type="button" class="btn btn-primary" onclick="nextStep()" data-en="Next" data-hi="अगला" data-gu="આગળ">Next</button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Step 3: Sensor Setup -->
+                                <div id="step3" class="registration-step" style="display: none;">
+                                    <h4 data-en="Sensor Setup" data-hi="सेंसर सेटअप" data-gu="સેન્સર સેટઅપ">Sensor Setup</h4>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label" data-en="ESP32 Device ID" data-hi="ESP32 डिवाइस आईडी" data-gu="ESP32 ડિવાઇસ ID">ESP32 Device ID</label>
+                                            <input type="text" class="form-control" id="deviceId" placeholder="ESP32_001">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label" data-en="Password" data-hi="पासवर्ड" data-gu="પાસવર્ડ">Password</label>
+                                            <input type="password" class="form-control" id="password" required>
+                                        </div>
+                                        <div class="col-12 mb-3">
+                                            <label class="form-label" data-en="Available Sensors" data-hi="उपलब्ध सेंसर" data-gu="ઉપલબ્ધ સેન્સર્સ">Available Sensors</label>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="moistureSensor" checked>
+                                                <label class="form-check-label" data-en="Soil Moisture Sensor" data-hi="मिट्टी की नमी सेंसर" data-gu="માટી ભેજ સેન્સર">Soil Moisture Sensor</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="lightSensor" checked>
+                                                <label class="form-check-label" data-en="Light Intensity Sensor" data-hi="प्रकाश तीव्रता सेंसर" data-gu="પ્રકાશ તીવ્રતા સેન્સર">Light Intensity Sensor</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="tempSensor" checked>
+                                                <label class="form-check-label" data-en="Temperature & Humidity Sensor" data-hi="तापमान और आर्द्रता सेंसर" data-gu="તાપમાન અને ભેજ સેન્સર">Temperature & Humidity Sensor</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <button type="button" class="btn btn-secondary" onclick="prevStep()" data-en="Previous" data-hi="पिछला" data-gu="પહેલાં">Previous</button>
+                                        <button type="submit" class="btn btn-success" data-en="Complete Registration" data-hi="पंजीकरण पूरा करें" data-gu="નોંધણી પૂર્ણ કરો">Complete Registration</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login" class="page" style="display: none;">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h2 class="text-center mb-4" data-en="Login" data-hi="लॉगिन" data-gu="લૉગિન">Login</h2>
+                            <form id="loginForm">
+                                <div class="mb-3">
+                                    <label class="form-label" data-en="Phone Number or Email" data-hi="फोन नंबर या ईमेल" data-gu="ફોન નંબર અથવા ઇમેઇલ">Phone Number or Email</label>
+                                    <input type="text" class="form-control" id="loginUsername" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" data-en="Password" data-hi="पासवर्ड" data-gu="પાસવર્ડ">Password</label>
+                                    <input type="password" class="form-control" id="loginPassword" required>
+                                </div>
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="rememberMe">
+                                    <label class="form-check-label" data-en="Remember me" data-hi="मुझे याद रखें" data-gu="મને યાદ રાખો">Remember me</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 mb-3" data-en="Login" data-hi="लॉगिन" data-gu="લૉગિન">Login</button>
+                                <div class="text-center">
+                                    <a href="#" class="text-decoration-none" data-en="Forgot Password?" data-hi="पासवर्ड भूल गए?" data-gu="પાસવર્ડ ભૂલી ગયા?">Forgot Password?</a>
+                                </div>
+                                <hr>
+                                <div class="text-center">
+                                    <span data-en="Don't have an account?" data-hi="खाता नहीं है?" data-gu="એકાઉન્ટ નથી?">Don't have an account?</span>
+                                    <a href="#register" class="text-decoration-none" data-en="Register here" data-hi="यहाँ रजिस्टर करें" data-gu="અહીં નોંધણી કરાવો">Register here</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page" style="display: none;">
+        <div class="container py-5">
+            <div class="welcome-section mb-4">
+                <h1 data-en="Welcome back" data-hi="वापसी पर स्वागत है" data-gu="પાછા આવવા પર સ્વાગત છે">Welcome back</h1>
+                <p class="text-muted" data-en="Here's your farm overview for today" data-hi="आज के लिए आपके खेत का अवलोकन यहाँ है" data-gu="આજ માટે તમારા ખેતરની ઝાંખી અહીં છે">Here's your farm overview for today</p>
+            </div>
+
+            <!-- Sensor Data Cards -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-3">
+                    <div class="card text-center sensor-card">
+                        <div class="card-body">
+                            <i class="bi bi-droplet-fill text-primary fs-1 mb-3"></i>
+                            <h3 id="soilMoisture">45%</h3>
+                            <p class="mb-1" data-en="Soil Moisture" data-hi="मिट्टी की नमी" data-gu="માટી ભેજ">Soil Moisture</p>
+                            <span class="badge bg-success" data-en="Good" data-hi="अच्छा" data-gu="સારું">Good</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="card text-center sensor-card">
+                        <div class="card-body">
+                            <i class="bi bi-sun-fill text-warning fs-1 mb-3"></i>
+                            <h3 id="lightIntensity">850 lux</h3>
+                            <p class="mb-1" data-en="Light Intensity" data-hi="प्रकाश तीव्रता" data-gu="પ્રકાશ તીવ્રતા">Light Intensity</p>
+                            <span class="badge bg-success" data-en="Adequate" data-hi="पर्याप्त" data-gu="પૂરતું">Adequate</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="card text-center sensor-card">
+                        <div class="card-body">
+                            <i class="bi bi-thermometer-half text-danger fs-1 mb-3"></i>
+                            <h3 id="temperature">28°C</h3>
+                            <p class="mb-1" data-en="Temperature" data-hi="तापमान" data-gu="તાપમાન">Temperature</p>
+                            <span class="badge bg-success" data-en="Optimal" data-hi="उत्तम" data-gu="શ્રેષ્ઠ">Optimal</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="card text-center sensor-card">
+                        <div class="card-body">
+                            <i class="bi bi-cloud-rain-fill text-info fs-1 mb-3"></i>
+                            <h3 id="humidity">65%</h3>
+                            <p class="mb-1" data-en="Humidity" data-hi="आर्द्रता" data-gu="ભેજ">Humidity</p>
+                            <span class="badge bg-success" data-en="Good" data-hi="अच्छा" data-gu="સારું">Good</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Weather Widget -->
+                <div class="col-lg-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0" data-en="Current Weather" data-hi="वर्तमान मौसम" data-gu="વર્તમાન હવામાન">Current Weather</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-cloud-sun fs-1 text-warning me-3"></i>
+                                <div>
+                                    <h4 class="mb-0">29°C</h4>
+                                    <p class="text-muted mb-0" data-en="Partly Cloudy" data-hi="आंशिक बादल" data-gu="આંશિક વાદળછાયું">Partly Cloudy</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    <small class="text-muted" data-en="Humidity" data-hi="आर्द्रता" data-gu="ભેજ">Humidity</small>
+                                    <div>68%</div>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted" data-en="Wind" data-hi="हवा" data-gu="પવન">Wind</small>
+                                    <div>12 km/h</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Advisories -->
+                <div class="col-lg-8 mb-4">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0" data-en="Recent Advisories" data-hi="हाल की सलाह" data-gu="તાજેતરની સલાહ">Recent Advisories</h5>
+                            <a href="#advisory" class="btn btn-sm btn-outline-primary" data-en="View All" data-hi="सभी देखें" data-gu="બધું જુઓ">View All</a>
+                        </div>
+                        <div class="card-body">
+                            <div id="advisoryList">
+                                <!-- Advisory items will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0" data-en="Quick Actions" data-hi="त्वरित कार्य" data-gu="ઝડપી ક્રિયાઓ">Quick Actions</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <a href="#sensordata" class="btn btn-outline-primary w-100">
+                                        <i class="bi bi-graph-up me-2"></i>
+                                        <span data-en="View Sensor Data" data-hi="सेंसर डेटा देखें" data-gu="સેન્સર ડેટા જુઓ">View Sensor Data</span>
+                                    </a>
+                                </div>
+                                <div class="col-md-3">
+                                    <a href="#advisory" class="btn btn-outline-success w-100">
+                                        <i class="bi bi-lightbulb me-2"></i>
+                                        <span data-en="Get Advisory" data-hi="सलाह पाएं" data-gu="સલાહ મેળવો">Get Advisory</span>
+                                    </a>
+                                </div>
+                                <div class="col-md-3">
+                                    <a href="#feedback" class="btn btn-outline-warning w-100">
+                                        <i class="bi bi-chat-left-text me-2"></i>
+                                        <span data-en="Give Feedback" data-hi="फीडबैक दें" data-gu="પ્રતિપુષ્ટિ આપો">Give Feedback</span>
+                                    </a>
+                                </div>
+                                <div class="col-md-3">
+                                    <a href="#forum" class="btn btn-outline-info w-100">
+                                        <i class="bi bi-people me-2"></i>
+                                        <span data-en="Community Forum" data-hi="सामुदायिक मंच" data-gu="સમુદાયિક મંચ">Community Forum</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advisory Page -->
+    <div id="advisory" class="page" style="display: none;">
+        <div class="container py-5">
+            <h2 class="mb-4" data-en="Crop Advisory" data-hi="फसल सलाह" data-gu="પાક સલાહ">Crop Advisory</h2>
+            
+            <div class="row">
+                <div class="col-lg-8">
+                    <div id="advisoryDetails">
+                        <!-- Advisory content will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0" data-en="Filter by Category" data-hi="श्रेणी के अनुसार फ़िल्टर करें" data-gu="કેટેગરી અનુસાર ફિલ્ટર કરો">Filter by Category</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-check">
+                                <input class="form-check-input advisory-filter" type="checkbox" value="irrigation" id="filterIrrigation" checked>
+                                <label class="form-check-label" data-en="Irrigation" data-hi="सिंचाई" data-gu="સિંચાઈ">Irrigation</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input advisory-filter" type="checkbox" value="fertilization" id="filterFertilization" checked>
+                                <label class="form-check-label" data-en="Fertilization" data-hi="उर्वरीकरण" data-gu="ખાતર">Fertilization</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input advisory-filter" type="checkbox" value="pest" id="filterPest" checked>
+                                <label class="form-check-label" data-en="Pest Control" data-hi="कीट नियंत्रण" data-gu="જીવડાં નિયંત્રણ">Pest Control</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sensor Data Page -->
+    <div id="sensordata" class="page" style="display: none;">
+        <div class="container py-5">
+            <h2 class="mb-4" data-en="Sensor Data Analytics" data-hi="सेंसर डेटा विश्लेषण" data-gu="સેન્સર ડેટા વિશ્લેષણ">Sensor Data Analytics</h2>
+            
+            <div class="row mb-4">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0" data-en="Soil Moisture Trend" data-hi="मिट्टी की नमी की प्रवृत्ति" data-gu="માટી ભેજ પ્રવૃત્તિ">Soil Moisture Trend</h5>
+                        </div>
+                        <div class="card-body">
+                            <div style="position: relative; height: 300px;">
+                                <canvas id="moistureChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0" data-en="Sensor Status" data-hi="सेंसर स्थिति" data-gu="સેન્સર સ્થિતિ">Sensor Status</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span data-en="ESP32 Connection" data-hi="ESP32 कनेक्शन" data-gu="ESP32 કનેક્શન">ESP32 Connection</span>
+                                <span class="badge bg-success" data-en="Online" data-hi="ऑनलाइन" data-gu="ઓનલાઈન">Online</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span data-en="Soil Moisture" data-hi="मिट्टी की नमी" data-gu="માટી ભેજ">Soil Moisture</span>
+                                <span class="badge bg-success" data-en="Active" data-hi="सक्रिय" data-gu="સક્રિય">Active</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span data-en="Light Sensor" data-hi="प्रकाश सेंसर" data-gu="પ્રકાશ સેન્સર">Light Sensor</span>
+                                <span class="badge bg-success" data-en="Active" data-hi="सक्रिय" data-gu="સક્રિય">Active</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span data-en="Temperature" data-hi="तापमान" data-gu="તાપમાન">Temperature</span>
+                                <span class="badge bg-success" data-en="Active" data-hi="सक्रिय" data-gu="સક્રિય">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0" data-en="Temperature Trend" data-hi="तापमान की प्रवृत्ति" data-gu="તાપમાન પ્રવૃત્તિ">Temperature Trend</h5>
+                        </div>
+                        <div class="card-body">
+                            <div style="position: relative; height: 250px;">
+                                <canvas id="temperatureChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0" data-en="Light Intensity" data-hi="प्रकाश तीव्रता" data-gu="પ્રકાશ તીવ્રતા">Light Intensity</h5>
+                        </div>
+                        <div class="card-body">
+                            <div style="position: relative; height: 250px;">
+                                <canvas id="lightChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Page -->
+    <div id="feedback" class="page" style="display: none;">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <h2 class="text-center mb-4" data-en="Advisory Feedback" data-hi="सलाह पर फीडबैक" data-gu="સલાહ પર પ્રતિપુષ્ટિ">Advisory Feedback</h2>
+                            
+                            <form id="feedbackForm">
+                                <div class="mb-4">
+                                    <label class="form-label" data-en="How satisfied are you with our advisory?" data-hi="हमारी सलाह से आप कितने संतुष्ट हैं?" data-gu="અમારી સલાહથી તમે કેટલા સંતુષ્ટ છો?">How satisfied are you with our advisory?</label>
+                                    <div class="rating-container text-center">
+                                        <i class="bi bi-star rating-star" data-rating="1"></i>
+                                        <i class="bi bi-star rating-star" data-rating="2"></i>
+                                        <i class="bi bi-star rating-star" data-rating="3"></i>
+                                        <i class="bi bi-star rating-star" data-rating="4"></i>
+                                        <i class="bi bi-star rating-star" data-rating="5"></i>
+                                    </div>
+                                    <input type="hidden" id="rating" name="rating" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label" data-en="Advisory Category" data-hi="सलाह की श्रेणी" data-gu="સલાહની કેટેગરી">Advisory Category</label>
+                                    <select class="form-select" id="feedbackCategory" required>
+                                        <option value="">Select Category</option>
+                                        <option value="irrigation" data-en="Irrigation" data-hi="सिंचाई" data-gu="સિંચાઈ">Irrigation</option>
+                                        <option value="fertilization" data-en="Fertilization" data-hi="उर्वरीकरण" data-gu="ખાતર">Fertilization</option>
+                                        <option value="pest" data-en="Pest Control" data-hi="कीट नियंत्रण" data-gu="જીવડાં નિયંત્રણ">Pest Control</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label" data-en="Comments" data-hi="टिप्पणियाँ" data-gu="ટિપ્પણીઓ">Comments</label>
+                                    <textarea class="form-control" id="feedbackComments" rows="4" placeholder="Share your experience and suggestions..."></textarea>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label" data-en="Upload Photo (crop condition)" data-hi="फोटो अपलोड करें (फसल की स्थिति)" data-gu="ફોટો અપલોડ કરો (પાકની સ્થિતિ)">Upload Photo (crop condition)</label>
+                                    <input type="file" class="form-control" id="cropPhoto" accept="image/*">
+                                </div>
+
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="shareStory">
+                                    <label class="form-check-label" data-en="Share my success story with the community" data-hi="अपनी सफलता की कहानी समुदाय के साथ साझा करें" data-gu="મારી સફળતાની વાર્તા સમુદાય સાથે શેર કરો">Share my success story with the community</label>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary w-100" data-en="Submit Feedback" data-hi="फीडबैक सबमिट करें" data-gu="પ્રતિપુષ્ટિ સબમિટ કરો">Submit Feedback</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Community Forum Page -->
+    <div id="forum" class="page" style="display: none;">
+        <div class="container py-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 data-en="Community Forum" data-hi="सामुदायिक मंच" data-gu="સમુદાયિક મંચ">Community Forum</h2>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newPostModal" data-en="New Post" data-hi="नई पोस्ट" data-gu="નવી પોસ્ટ">New Post</button>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div id="forumPosts">
+                        <!-- Forum posts will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0" data-en="Popular Topics" data-hi="लोकप्रिय विषय" data-gu="લોકપ્રિય વિષયો">Popular Topics</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="list-group list-group-flush">
+                                <a href="#" class="list-group-item list-group-item-action">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1" data-en="Organic Farming" data-hi="जैविक खेती" data-gu="કાર્બનિક ખેતી">Organic Farming</h6>
+                                        <small>23 posts</small>
+                                    </div>
+                                </a>
+                                <a href="#" class="list-group-item list-group-item-action">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1" data-en="Crop Diseases" data-hi="फसल रोग" data-gu="પાક રોગો">Crop Diseases</h6>
+                                        <small>18 posts</small>
+                                    </div>
+                                </a>
+                                <a href="#" class="list-group-item list-group-item-action">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1" data-en="Water Management" data-hi="जल प्रबंधन" data-gu="પાણી વ્યવસ્થાપન">Water Management</h6>
+                                        <small>15 posts</small>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profile" class="page" style="display: none;">
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0" data-en="Profile Settings" data-hi="प्रोफ़ाइल सेटिंग्स" data-gu="પ્રોફાઇલ સેટિંગ્સ">Profile Settings</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="profileForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label" data-en="Full Name" data-hi="पूरा नाम" data-gu="પૂરું નામ">Full Name</label>
+                                        <input type="text" class="form-control" id="profileName" value="राम कुमार">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label" data-en="Phone Number" data-hi="फोन नंबर" data-gu="ફોન નંબર">Phone Number</label>
+                                        <input type="tel" class="form-control" id="profilePhone" value="+91-9876543210">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label" data-en="Email" data-hi="ईमेल" data-gu="ઇમેઇલ">Email</label>
+                                        <input type="email" class="form-control" id="profileEmail" value="ramkumar@example.com">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label" data-en="Farm Size" data-hi="खेत का आकार" data-gu="ખેતરનું કદ">Farm Size</label>
+                                        <input type="text" class="form-control" id="profileFarmSize" value="2.5 acres">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" data-en="Update Profile" data-hi="प्रोफ़ाइल अपडेट करें" data-gu="પ્રોફાઇલ અપડેટ કરો">Update Profile</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0" data-en="Notifications" data-hi="सूचनाएं" data-gu="સૂચનાઓ">Notifications</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="irrigationAlerts" checked>
+                                <label class="form-check-label" data-en="Irrigation Alerts" data-hi="सिंचाई अलर्ट" data-gu="સિંચાઈ અલર્ટ">Irrigation Alerts</label>
+                            </div>
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="weatherAlerts" checked>
+                                <label class="form-check-label" data-en="Weather Alerts" data-hi="मौसम अलर्ट" data-gu="હવામાન અલર્ટ">Weather Alerts</label>
+                            </div>
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="pestAlerts" checked>
+                                <label class="form-check-label" data-en="Pest Alerts" data-hi="कीट अलर्ट" data-gu="જીવડાં અલર્ટ">Pest Alerts</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page" style="display: none;">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h1 data-en="About Smart Crop Advisory System" data-hi="स्मार्ट फसल सलाहकार प्रणाली के बारे में" data-gu="સ્માર્ટ પાક સલાહકાર સિસ્ટમ વિશે">About Smart Crop Advisory System</h1>
+                <p class="lead text-muted" data-en="Revolutionizing agriculture with technology" data-hi="प्रौद्योगिकी के साथ कृषि में क्रांति" data-gu="તકનીકી સાથે કૃષિમાં ક્રાંતિ">Revolutionizing agriculture with technology</p>
+            </div>
+
+            <div class="row mb-5">
+                <div class="col-lg-6">
+                    <h3 data-en="Our Mission" data-hi="हमारा मिशन" data-gu="અમારું મિશન">Our Mission</h3>
+                    <p data-en="To empower small and marginal farmers with cutting-edge agricultural technology and expert guidance, helping them make informed decisions for better crop yields and sustainable farming practices." data-hi="छोटे और सीमांत किसानों को अत्याधुनिक कृषि प्रौद्योगिकी और विशेषज्ञ मार्गदर्शन के साथ सशक्त बनाना, उन्हें बेहतर फसल उपज और टिकाऊ खेती प्रथाओं के लिए सूचित निर्णय लेने में मदद करना।" data-gu="નાના અને સીમાંત ખેડૂતોને આધુનિક કૃષિ તકનીક અને નિષ્ણાત માર્ગદર્શન સાથે સશક્ત બનાવવું, તેમને વધુ સારી પાક ઉત્પાદન અને ટકાઉ ખેતી પદ્ધતિઓ માટે માહિતીગર નિર્ણયો લેવામાં મદદ કરવી.">To empower small and marginal farmers with cutting-edge agricultural technology and expert guidance, helping them make informed decisions for better crop yields and sustainable farming practices.</p>
+                </div>
+                <div class="col-lg-6">
+                    <h3 data-en="Our Vision" data-hi="हमारा दृष्टिकोण" data-gu="અમારું વિઝન">Our Vision</h3>
+                    <p data-en="A future where every farmer, regardless of their farm size or location, has access to personalized agricultural advice powered by IoT sensors, AI algorithms, and expert knowledge systems." data-hi="एक भविष्य जहां हर किसान, चाहे उनके खेत का आकार या स्थान कुछ भी हो, IoT सेंसर, AI एल्गोरिदम, और विशेषज्ञ ज्ञान प्रणालियों द्वारा संचालित व्यक्तिगत कृषि सलाह तक पहुंच रखता है।" data-gu="એક ભવિષ્ય જ્યાં દરેક ખેડૂત, તેના ખેતરનું કદ અથવા સ્થાન ગમે તે હોય, IoT સેન્સર્સ, AI એલ્ગોરિધમ્સ અને નિષ્ણાત જ્ઞાન પ્રણાલીઓ દ્વારા સંચાલિત વ્યક્તિગત કૃષિ સલાહ મેળવી શકે.">A future where every farmer, regardless of their farm size or location, has access to personalized agricultural advice powered by IoT sensors, AI algorithms, and expert knowledge systems.</p>
+                </div>
+            </div>
+
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <i class="bi bi-cpu-fill text-primary fs-1 mb-3"></i>
+                            <h5 data-en="IoT Integration" data-hi="IoT एकीकरण" data-gu="IoT એકીકરણ">IoT Integration</h5>
+                            <p class="text-muted" data-en="Real-time monitoring using ESP32 sensors" data-hi="ESP32 सेंसर का उपयोग करके रीयल-टाइम मॉनिटरिंग" data-gu="ESP32 સેન્સર્સ વડે રિયલ-ટાઇમ મોનિટરિંગ">Real-time monitoring using ESP32 sensors</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <i class="bi bi-globe text-success fs-1 mb-3"></i>
+                            <h5 data-en="Multilingual Support" data-hi="बहुभाषी समर्थन" data-gu="બહુભાષી આધાર">Multilingual Support</h5>
+                            <p class="text-muted" data-en="Available in multiple regional languages" data-hi="कई क्षेत्रीय भाषाओं में उपलब्ध" data-gu="અનેક પ્રાદેશિક ભાષાઓમાં ઉપલબ્ધ">Available in multiple regional languages</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <i class="bi bi-people-fill text-warning fs-1 mb-3"></i>
+                            <h5 data-en="Community Driven" data-hi="समुदाय संचालित" data-gu="સમુદાય સંચાલિત">Community Driven</h5>
+                            <p class="text-muted" data-en="Connecting farmers for knowledge sharing" data-hi="ज्ञान साझाकरण के लिए किसानों को जोड़ना" data-gu="જ્ઞાન વહેંચણી માટે ખેડૂતોને જોડવું">Connecting farmers for knowledge sharing</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page" style="display: none;">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="text-center mb-5">
+                        <h1 data-en="Contact Us" data-hi="हमसे संपर्क करें" data-gu="અમારો સંપર્ક કરો">Contact Us</h1>
+                        <p class="text-muted" data-en="Get in touch for support and queries" data-hi="सहायता और प्रश्नों के लिए संपर्क करें" data-gu="સહાય અને પ્રશ્નો માટે સંપર્ક કરો">Get in touch for support and queries</p>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 data-en="Send us a message" data-hi="हमें एक संदेश भेजें" data-gu="અમને સંદેશ મોકલો">Send us a message</h5>
+                                    <form id="contactForm">
+                                        <div class="mb-3">
+                                            <label class="form-label" data-en="Name" data-hi="नाम" data-gu="નામ">Name</label>
+                                            <input type="text" class="form-control" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label" data-en="Email" data-hi="ईमेल" data-gu="ઇમેઇલ">Email</label>
+                                            <input type="email" class="form-control" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label" data-en="Subject" data-hi="विषय" data-gu="વિષય">Subject</label>
+                                            <input type="text" class="form-control" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label" data-en="Message" data-hi="संदेश" data-gu="સંદેશ">Message</label>
+                                            <textarea class="form-control" rows="4" required></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary w-100" data-en="Send Message" data-hi="संदेश भेजें" data-gu="સંદેશ મોકલો">Send Message</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 data-en="Contact Information" data-hi="संपर्क जानकारी" data-gu="સંપર્ક માહિતી">Contact Information</h5>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="bi bi-telephone-fill text-primary me-3"></i>
+                                        <div>
+                                            <strong data-en="Phone" data-hi="फोन" data-gu="ફોન">Phone</strong><br>
+                                            <span>+91-1800-XXX-XXXX</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="bi bi-envelope-fill text-primary me-3"></i>
+                                        <div>
+                                            <strong data-en="Email" data-hi="ईमेल" data-gu="ઇમેઇલ">Email</strong><br>
+                                            <span>support@smartcropadvisory.com</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="bi bi-geo-alt-fill text-primary me-3"></i>
+                                        <div>
+                                            <strong data-en="Address" data-hi="पता" data-gu="સરનામું">Address</strong><br>
+                                            <span data-en="Agricultural Technology Center, New Delhi, India" data-hi="कृषि प्रौद्योगिकी केंद्र, नई दिल्ली, भारत" data-gu="કૃષિ તકનીક કેન્દ્ર, નવી દિલ્હી, ભારત">Agricultural Technology Center, New Delhi, India</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-clock-fill text-primary me-3"></i>
+                                        <div>
+                                            <strong data-en="Working Hours" data-hi="कार्य समय" data-gu="કાર્ય સમય">Working Hours</strong><br>
+                                            <span data-en="Mon - Fri: 9:00 AM - 6:00 PM" data-hi="सोम - शुक्र: 9:00 AM - 6:00 PM" data-gu="સોમ - શુક્ર: 9:00 AM - 6:00 PM">Mon - Fri: 9:00 AM - 6:00 PM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Post Modal -->
+    <div class="modal fade" id="newPostModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" data-en="Create New Post" data-hi="नई पोस्ट बनाएं" data-gu="નવી પોસ્ટ બનાવો">Create New Post</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="newPostForm">
+                        <div class="mb-3">
+                            <label class="form-label" data-en="Title" data-hi="शीर्षक" data-gu="શીર્ષક">Title</label>
+                            <input type="text" class="form-control" id="postTitle" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" data-en="Category" data-hi="श्रेणी" data-gu="કેટેગરી">Category</label>
+                            <select class="form-select" id="postCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="irrigation">Irrigation</option>
+                                <option value="fertilization">Fertilization</option>
+                                <option value="pest">Pest Control</option>
+                                <option value="general">General Discussion</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" data-en="Content" data-hi="सामग्री" data-gu="સામગ્રી">Content</label>
+                            <textarea class="form-control" id="postContent" rows="4" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-en="Cancel" data-hi="रद्द करें" data-gu="રદ કરો">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="submitNewPost()" data-en="Post" data-hi="पोस्ट करें" data-gu="પોસ્ટ કરો">Post</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
